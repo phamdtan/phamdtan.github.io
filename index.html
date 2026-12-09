@@ -180,6 +180,7 @@ footer p{color:var(--mute);font-size:15px}
       <h1>Tan Pham</h1>
       <p class="motto">I keep IT running for the people who keep the business running.</p>
       <p class="lead">3+ years in service desk and IT operations. Up to 1,600 users. Offices across APAC and Europe. I’m a confident communicator who works with people, not just computers.</p>
+      <div class="cta"><a class="btn" href="Tan-Pham-CV.pdf" download="Tan-Pham-CV.pdf">Download my CV (PDF)</a></div>
     </div>
     <article class="ticket" aria-label="Service request SR-0001">
       <div class="tk-head"><span class="tk-id">SR-0001</span><span class="tk-status"><i></i>Ready to start</span></div>
@@ -256,7 +257,7 @@ footer p{color:var(--mute);font-size:15px}
 <footer class="band">
   <div class="wrap">
     <p>Tan Pham · Ho Chi Minh City, Vietnam · pham.duc.tan.fly@gmail.com</p>
-    <a class="btn" href="https://www.linkedin.com/in/tanpham9999/">Connect on LinkedIn</a>
+    <div class="cta" style="margin-top:0"><a class="btn ghost" href="Tan-Pham-CV.pdf" download="Tan-Pham-CV.pdf">Download my CV</a><a class="btn" href="https://www.linkedin.com/in/tanpham9999/">Connect on LinkedIn</a></div>
   </div>
 </footer>
 
@@ -273,7 +274,7 @@ document.getElementById('fitcards').innerHTML=fit.map(c=>`<div class="card"><h3>
 const jobs=[
  {w:'Graduated',t:'The curious kid who went to see the world',m:'Bachelor of Engineering in IT · VAMK, Finland',h:'It started with a question.',p:['As a kid, I kept asking my mom why the tourists in my hometown looked so different. That curiosity took me all the way to Finland, the home of Linux. I learned the IT fundamentals every student learns, but more importantly, I learned how to teach myself. I worked in high-voltage labs, trained in hazardous-workplace safety, and grew up a lot during those long winters.'],k:['Self-learning','Safety first','IT fundamentals']},
  {w:'2023 – 2024',t:'Where I learned to solve the puzzle',m:'IT Service Desk Specialist · Home Credit Vietnam',h:'The job that got me into IT.',p:['I worked in shifts on a core banking system with dozens of clusters, under SLAs where one critical incident could halve business traffic. Every postmortem showed me a little more of how those clusters talk to each other, until I could connect the pieces myself and help find the root cause.','Supporting field sales agents, who had nothing but an app on their phones, taught me to explain hard things simply, give steps anyone can follow, and stay patient. I also left with a real understanding of finance, money and why insurance matters.'],k:['Root-cause thinking','Patience','Finance know-how','Teamwork']},
- {w:'2025',t:'Where I learned a bit of everything',m:'IT Operation Officer · GoTymeX (formerly TymeX)',h:'Wide, fast and hands-on.',p:['At a fast-moving unicorn startup, I got to try a bit of everything. A global admin role on a test Entra ID tenant gave me a tour of the Microsoft admin centres, and I set up SSO for AI tools just as the AI wave hit. When the office expanded, I joined the fit-out project and learned to prioritise and keep things on track. And I met people I still talk to today.'],k:['Microsoft admin','Prioritising','Adapting fast']},
+ {w:'2025',t:'Where I learned a bit of everything',m:'IT Operation Officer · GoTymeX (formerly TymeX)',h:'Wide, fast and hands-on.',p:['At a fast-moving unicorn startup, I got to try a bit of everything. A global admin role on a test Entra ID tenant gave me a tour of the Microsoft admin centres, and I set up SSO for AI tools just as the AI wave hit. When the office expanded, I joined the fit-out project and learned to prioritise and keep things on track.'],k:['Microsoft admin','Prioritising','Adapting fast']},
  {w:'2025 – now',t:'Where I learned to build it right',m:'IT Support Specialist · Zühlke Group',h:'Big company, new region.',p:['Zühlke showed me what professional IT looks like: clear processes, and expert teams for identity, digital workplace, projects and more. Working alongside them pushed my knowledge to the next level.','As one of the first two IT people in APAC, I travelled to each office to validate every asset, and learned that getting the basics right at the start saves you from technical debt later. Working with colleagues in Singapore and Hong Kong also showed me how much culture shapes the way people work.'],k:['Process discipline','Getting the basics right','Cross-cultural work']}
 ];
 document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<div class="job"><div class="when"><span class="num">${i+1}</span>${j.w}</div><div><h3 class="jt">${j.t}</h3><p class="where">${j.m}</p><p class="hook">${j.h}</p>${j.p.map(x=>`<p class="story-p">${x}</p>`).join('')}<div class="took"><span class="took-l">What I took away</span>${j.k.map(x=>`<span class="tag2">${x}</span>`).join('')}</div></div></div>`).join('');
