@@ -35,7 +35,7 @@ nav .wrap{display:flex;gap:18px;align-items:center;padding:12px max(5vw,16px);ov
 nav b{font-family:"Roboto Condensed";color:var(--blue);font-size:18px;margin-right:auto}
 nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}
 nav a:hover,nav a:focus-visible{color:var(--blue)}
-@media(max-width:600px){nav{position:static}nav b{display:none}nav .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0;overflow:visible;padding:14px 16px}nav a{font-size:14px;padding:6px 0;color:var(--mute)}}
+@media(max-width:600px){nav{position:static}nav b{display:none}nav .wrap{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;padding:14px 16px;scrollbar-width:none}nav a{flex:none;font-size:13px;padding:6px 0;color:var(--mute)}}
 .hero{padding-bottom:0}
 .tag{display:inline-block;background:var(--pale);color:var(--blue);font-weight:500;padding:5px 14px;border-radius:99px;font-size:15px;margin-bottom:14px}
 .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -135,8 +135,16 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 .story h3{color:#fff;margin-bottom:6px}
 .story .city{font-size:14px;color:#ffd2b0;margin-bottom:8px}
 .story p{color:#eef4fc;font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer p{color:var(--mute);font-size:15px}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.cbox{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:44px;transition:transform .2s ease,border-color .2s ease}
+.cbox:hover,.cbox:focus-visible{transform:translateY(-3px);border-color:var(--blue)}
+.cbox b{font-weight:500;color:var(--blue);overflow-wrap:anywhere}
+.cbox.cv{background:var(--blue);border-color:var(--blue)}
+.cbox.cv b,.cbox.cv .clab{color:#fff}
+.clab{font-size:13px;color:var(--mute)}
+.contact .note{margin-top:20px}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.dash{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.stories,.tools{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}.minis{grid-template-columns:minmax(0,1fr)}.fig{min-height:470px}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em}}
@@ -171,7 +179,7 @@ footer p{color:var(--mute);font-size:15px}
 </head>
 <body>
 
-<nav><div class="wrap"><b>Tan Pham</b><a href="#fit">What I bring</a><a href="#journey">Journey</a><a href="#toolbox">Toolbox</a><a href="#people">Beyond tickets</a></div></nav>
+<nav><div class="wrap"><b>Tan Pham</b><a href="#fit">What I bring</a><a href="#journey">Journey</a><a href="#toolbox">Toolbox</a><a href="#people">Beyond tickets</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band hero">
   <div class="wrap top">
@@ -180,7 +188,6 @@ footer p{color:var(--mute);font-size:15px}
       <h1>Tan Pham</h1>
       <p class="motto">I keep IT running for the people who keep the business running.</p>
       <p class="lead">3+ years in service desk and IT operations. Up to 1,600 users. Offices across APAC and Europe. I’m a confident communicator who works with people, not just computers.</p>
-      <div class="cta"><a class="btn" href="Tan-Pham-CV.pdf" download="Tan-Pham-CV.pdf">Download my CV (PDF)</a></div>
     </div>
     <article class="ticket" aria-label="Service request SR-0001">
       <div class="tk-head"><span class="tk-id">SR-0001</span><span class="tk-status"><i></i>Ready to start</span></div>
@@ -254,10 +261,17 @@ footer p{color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<footer class="band">
+<footer class="band contact" id="contact">
   <div class="wrap">
-    <p>Tan Pham · Ho Chi Minh City, Vietnam · pham.duc.tan.fly@gmail.com</p>
-    <div class="cta" style="margin-top:0"><a class="btn ghost" href="Tan-Pham-CV.pdf" download="Tan-Pham-CV.pdf">Download my CV</a><a class="btn" href="https://www.linkedin.com/in/tanpham9999/">Connect on LinkedIn</a></div>
+    <h2>Contact me</h2>
+    <p class="lead">Happy to chat about IT operations, service desks, or the best hawker stall in Singapore.</p>
+    <div class="cgrid">
+      <a class="cbox" href="tel:+84909332401"><span class="clab">Phone / WhatsApp / Zalo</span><b>+84 909 332 401</b></a>
+      <a class="cbox" href="mailto:pham.duc.tan.fly@gmail.com"><span class="clab">Email</span><b>pham.duc.tan.fly@gmail.com</b></a>
+      <a class="cbox" href="https://www.linkedin.com/in/tanpham9999/"><span class="clab">LinkedIn</span><b>linkedin.com/in/tanpham9999</b></a>
+      <a class="cbox cv" href="Tan-Pham-CV.pdf" download="Tan-Pham-CV.pdf"><span class="clab">CV</span><b>Download my CV (PDF)</b></a>
+    </div>
+    <p class="note">Tan Pham · Ho Chi Minh City, Vietnam</p>
   </div>
 </footer>
 
