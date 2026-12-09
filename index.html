@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tan Pham – IT Operations</title>
+<meta name="claude:search" content="A one-page personal profile for an IT operations and service desk professional. It shows a career as a row of transit-style stops ending in a next stop, how the person's experience matches an IT Operations Analyst role, a toolbox, and short stories about working with people across Asia. Blue and white, like a printed transit map or CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal page, confident and warm, polished like a good studio CV site
+   IDEA   a transit route map: one line through each career stop, spurs to the cities served
+   PICTURE large SVG route map in the hero; stations = roles, spurs = HK, SG, ID
+   COLOUR white ground, CV blue #2a5d9f dominant, pale blue panels, orange #ff7a1a accent; night navy
+   TYPE   Roboto Condensed 700 display + Roboto text (same family as the CV)
+   LAYOUT laptop: title + stats over a full-width map band; phone: title, vertical map, stats */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0d1726);--ink:light-dark(#16243a,#e6edf7);--mute:light-dark(#53627a,#9fb0c8);--blue:light-dark(#2a5d9f,#7fb0ee);--deep:light-dark(#1d4479,#bcd6f7);--pale:light-dark(#e8f0fb,#15253b);--line:light-dark(#d5e0ef,#24364f);--acc:#ff7a1a;--card:light-dark(#f6f8fb,#111e31)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,76px);color:var(--blue)}
+h2{font-size:clamp(30px,4vw,42px);color:var(--blue);margin-bottom:8px}
+h3{font-size:20px;color:var(--deep)}
+p{margin:0}
+a{color:var(--blue)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;padding:12px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Roboto Condensed";color:var(--blue);font-size:18px;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+.hero{padding-bottom:0}
+.tag{display:inline-block;background:var(--pale);color:var(--blue);font-weight:500;padding:5px 14px;border-radius:99px;font-size:15px;margin-bottom:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.top .lead{margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--pale);border-radius:14px;padding:16px}
+.stat b{display:block;font:700 clamp(30px,4vw,44px)/1 "Roboto Condensed";color:var(--blue)}
+.stat span{font-size:14px;color:var(--mute)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:500}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.mapband{background:var(--pale);margin-top:clamp(28px,4vw,48px);border-radius:16px;padding-block:12px 26px}
+.route{list-style:none;margin:0;padding:22px 0 6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stop{position:relative;text-align:center;padding:0 10px}
+.next{z-index:0}
+.stop::before{content:"";position:absolute;top:13px;left:0;right:0;height:8px;background:var(--blue)}
+.stop:first-child::before{left:50%;border-radius:4px 0 0 4px}
+.stop.now::before{right:50%}
+.stop.next::before{left:-50%;right:50%;background:repeating-linear-gradient(90deg,var(--acc) 0 12px,transparent 12px 22px)}
+.node{position:relative;z-index:1;display:block;width:34px;height:34px;margin:0 auto 12px;border-radius:50%;background:var(--bg);border:7px solid var(--blue)}
+.now .node{background:var(--blue);box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 25%,transparent)}
+.next .node{border-color:var(--acc);border-style:dashed}
+.yr{display:inline-block;font:600 14px "Roboto Condensed";color:var(--blue);background:var(--bg);padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.next .yr{color:var(--acc)}
+.stop h3{font-size:22px}
+.stop p{color:var(--mute);font-size:14px;margin-top:4px}
+.trip{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink);border:1.5px solid var(--acc);border-radius:99px;padding:3px 10px}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px 0}.stop{text-align:left;padding:0 0 0 52px;min-height:40px}.stop::before{top:0;bottom:-22px;left:13px;right:auto;width:8px;height:auto}.stop:first-child::before{left:13px;top:17px;border-radius:0}.stop.now::before{right:auto}.stop.next::before{left:13px;top:-22px;bottom:auto;height:39px;background:repeating-linear-gradient(180deg,var(--acc) 0 8px,transparent 8px 14px)}.node{position:absolute;left:0;top:0;margin:0}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin-bottom:10px}
+.card ul{margin:0;padding-left:18px;color:var(--ink)}
+.card li{margin-bottom:6px;font-size:15px}
+.card li::marker{color:var(--blue)}
+.jd{font-size:13px;color:var(--mute);margin-bottom:8px}
+.dash{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h3{margin-bottom:4px}
+.panel .sub{color:var(--mute);font-size:14px;margin-bottom:14px}
+.qbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:220px;border-bottom:1px solid var(--line)}
+.qbar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.qbar i{display:block;background:var(--blue);opacity:.35;border-radius:6px 6px 0 0}
+.qbar.last i{opacity:1;background:var(--acc)}
+.qbar b{font:700 18px "Roboto Condensed";color:var(--deep);margin-bottom:4px;white-space:nowrap}
+.qlab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:center;color:var(--mute);font-size:14px;padding-top:6px}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.row .tr{background:var(--pale);border-radius:5px;height:14px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.row:first-child .tr i{background:var(--acc)}
+.row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mini b{font:700 32px/1 "Roboto Condensed";color:var(--blue)}
+.mini p{font-size:14px;color:var(--mute);margin-top:6px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.jobs{display:grid;gap:14px;margin-top:22px}
+.job{display:grid;grid-template-columns:10em minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.job .when{font:600 16px "Roboto Condensed";color:var(--blue)}
+.job .where{color:var(--mute);font-size:15px;margin:4px 0 8px}
+.job p{max-width:70ch}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--pale);color:var(--deep);padding:5px 12px;border-radius:99px;font-size:14px}
+.chips span.grow{background:transparent;border:1.5px dashed var(--acc);color:var(--ink)}
+.people{background:var(--blue);color:#fff}
+.people h2{color:#fff}
+.people .lead{color:#dce8f8}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.story{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:20px}
+.story svg{width:100%;height:120px;display:block;margin-bottom:14px}
+.story h3{color:#fff;margin-bottom:6px}
+.story .city{font-size:14px;color:#ffd2b0;margin-bottom:8px}
+.story p{color:#eef4fc;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.dash{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stories,.tools{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}.minis{grid-template-columns:minmax(0,1fr)}.fig{min-height:470px}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Tan Pham</b><a href="#fit">What I bring</a><a href="#journey">Journey</a><a href="#toolbox">Toolbox</a><a href="#people">Beyond tickets</a></div></nav>
+
+<header class="band hero">
+  <div class="wrap top">
+    <div>
+      <span class="tag">IT Operation | Service Desk</span>
+      <h1>Tan Pham</h1>
+      <p class="lead">IT Support Specialist with 3+ years in service desk and IT operations across APAC and Europe, supporting up to 1,600 users. A confident communicator in English (C1) who works well with stakeholders: I work with people, not just computers.</p>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/tanpham9999/">LinkedIn profile</a>
+      </div>
+    </div>
+  </div>
+  <div class="mapband band">
+    <div class="wrap">
+      <ol class="route">
+        <li class="stop"><span class="node"></span><span class="yr">Degree</span><h3>Vaasa, Finland</h3><p>Bachelor of Engineering in IT</p></li>
+        <li class="stop"><span class="node"></span><span class="yr">2023 – 2024</span><h3>Home Credit</h3><p>IT Service Desk Specialist</p></li>
+        <li class="stop"><span class="node"></span><span class="yr">2025</span><h3>GoTymeX</h3><p>IT Operation Officer</p></li>
+        <li class="stop now"><span class="node"></span><span class="yr">2025 – now</span><h3>Zühlke</h3><p>IT Support Specialist</p><span class="trip">On-site in Hong Kong · Singapore</span></li>
+        <li class="stop next"><span class="node"></span><span class="yr">Next stop</span><h3>Your team</h3><p>IT Operations Analyst</p></li>
+      </ol>
+    </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="fit">
+  <div class="wrap">
+    <h2>What I bring to IT Operations</h2>
+    <p class="lead">The four areas of an IT Operations Analyst role, and where I have already done the work.</p>
+    <div class="grid4" id="fitcards"></div>
+  </div>
+</section>
+
+<section class="band" id="journey" style="padding-top:0">
+  <div class="wrap">
+    <h2>Journey</h2>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="toolbox" style="padding-top:0">
+  <div class="wrap">
+    <h2>Toolbox</h2>
+    <div class="tools" id="tools"></div>
+  </div>
+</section>
+
+<section class="band people" id="people">
+  <div class="wrap">
+    <h2>Beyond tickets</h2>
+    <p class="lead">Good IT support starts with knowing the people behind the tickets. Wherever I work, I make friends.</p>
+    <div class="stories">
+      <article class="story">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="96" width="300" height="24" fill="rgba(255,255,255,.15)"/><path d="M50 84 L80 58 Q90 50 110 50 L180 50 Q196 50 208 60 L236 78 Q262 80 266 90 L266 96 L40 96 L40 90 Q40 86 50 84Z" fill="#fff"/><path d="M92 60 L112 56 L150 56 L150 76 L84 76Z M158 56 L184 56 Q194 57 202 66 L208 76 L158 76Z" fill="#2a5d9f" opacity=".7"/><circle cx="92" cy="96" r="15" fill="#16243a"/><circle cx="92" cy="96" r="6" fill="#ff7a1a"/><circle cx="222" cy="96" r="15" fill="#16243a"/><circle cx="222" cy="96" r="6" fill="#ff7a1a"/></svg>
+        <h3>Car talk</h3>
+        <p class="city">Ho Chi Minh City</p>
+        <p>I share all my car stories with my teammates in Vietnam. It is how a team of colleagues becomes a team of friends.</p>
+      </article>
+      <article class="story">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="96" width="300" height="24" fill="rgba(255,255,255,.15)"/><ellipse cx="150" cy="92" rx="110" ry="10" fill="rgba(0,0,0,.18)"/><path d="M90 60 Q90 92 150 92 Q210 92 210 60Z" fill="#fff"/><ellipse cx="150" cy="60" rx="60" ry="10" fill="#ffd2b0"/><path d="M128 52 Q140 30 132 14 M150 52 Q162 30 154 12 M172 52 Q184 32 176 16" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><rect x="226" y="30" width="5" height="64" rx="2" fill="#ff7a1a" transform="rotate(14 228 62)"/><rect x="238" y="30" width="5" height="64" rx="2" fill="#ff7a1a" transform="rotate(14 240 62)"/></svg>
+        <h3>Lunch buddy</h3>
+        <p class="city">Hong Kong</p>
+        <p>Whenever I am on site in Hong Kong, my lunch buddy and I always have lunch together.</p>
+      </article>
+      <article class="story">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="96" width="300" height="24" fill="rgba(255,255,255,.15)"/><path d="M40 44 L150 14 L260 44Z" fill="#ff7a1a"/><rect x="52" y="44" width="196" height="8" fill="#fff" opacity=".9"/><rect x="60" y="52" width="8" height="44" fill="#fff" opacity=".8"/><rect x="232" y="52" width="8" height="44" fill="#fff" opacity=".8"/><rect x="84" y="62" width="40" height="34" rx="3" fill="#fff"/><rect x="130" y="62" width="40" height="34" rx="3" fill="#fff" opacity=".85"/><rect x="176" y="62" width="40" height="34" rx="3" fill="#fff"/><rect x="84" y="62" width="40" height="8" fill="#2a5d9f" opacity=".7"/><rect x="130" y="62" width="40" height="8" fill="#ffd2b0"/><rect x="176" y="62" width="40" height="8" fill="#2a5d9f" opacity=".7"/></svg>
+        <h3>Hawker buddy</h3>
+        <p class="city">Singapore</p>
+        <p>Every time I visit Singapore, my hawker buddy shows me a new stall worth trying.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Tan Pham · Ho Chi Minh City, Vietnam · pham.duc.tan.fly@gmail.com</p>
+    <a class="btn" href="https://www.linkedin.com/in/tanpham9999/">Connect on LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+{
+const fit=[
+ {t:'Operations & reliability',jd:'Tier 1/2 support, incidents, SLAs',e:['99% SLA and 98% CSAT on a global service desk','IT hotline on Teams for urgent issues like laptop lockouts','Critical incidents under strict banking SLAs at Home Credit','Monitoring in Splunk and Grafana to find root causes']},
+ {t:'Systems & identity',jd:'Entra ID, M365, endpoints',e:['Entra ID accounts, MFA and SSO access','Intune and Workspace ONE across Windows, macOS, iOS, Android','Microsoft 365: Exchange, Teams, OneDrive, SharePoint','Wi-Fi and VPN troubleshooting']},
+ {t:'Security & compliance',jd:'Patch and endpoint compliance',e:['Owner of device compliance cases in Workspace ONE','FileVault and BitLocker key recovery','Hardening and compliance policies in Intune','Secure data wipe in the laptop buy-back process']},
+ {t:'Process & documentation',jd:'Improvement, automation, docs',e:['Apply AI in daily work to save 0.5–1h a day','Validated all APAC assets as the first local IT','User guides and onboarding docs for new IT staff']}
+];
+document.getElementById('fitcards').innerHTML=fit.map(c=>`<div class="card"><h3>${c.t}</h3><p class="jd">Role asks for: ${c.jd}</p><ul>${c.e.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const jobs=[
+ {w:'Nov 2025 – now',r:'IT Support Specialist',c:'Zühlke Group · Ho Chi Minh City · Hybrid',p:'Tier 1 on an 8-person global service desk for ~1,600 users, and the first local IT for APAC. I travel regularly to Hong Kong and Singapore for on-site support.'},
+ {w:'Feb – Nov 2025',r:'IT Operation Officer',c:'GoTymeX (formerly TymeX) · Ho Chi Minh City',p:'IT operations for ~750 users in Vietnam and ~50 across Singapore, Hong Kong and Indonesia: Intune and Entra ID, ~20 joiners and leavers a week, laptop purchasing, licences, and a 400-seat office with ~20 meeting rooms.'},
+ {w:'Jun 2023 – Sep 2024',r:'IT Service Desk Specialist',c:'Home Credit Vietnam · Ho Chi Minh City',p:'First-line support for core banking systems under strict business SLAs, including critical incidents that cut business traffic by up to 50%.'},
+ {w:'Graduated',r:'Bachelor of Engineering in IT',c:'Vaasa University of Applied Sciences (VAMK) · Finland',p:'Studied IT in Finland.'}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.w}</div><div><h3>${j.r}</h3><p class="where">${j.c}</p><p>${j.p}</p></div></div>`).join('');
+
+const tools=[
+ ['Endpoint & identity',['Workspace ONE','Intune','ABM','Entra ID','MFA & SSO','FileVault','BitLocker','Windows','macOS']],
+ ['Service management',['ITIL','Freshservice','Jira Service Desk','Microsoft 365','Splunk','Grafana','Asset & licensing']],
+ ['People & growth',['English C1','Vietnamese','Stakeholder management','Multinational teams']]
+];
+document.getElementById('tools').innerHTML=tools.map(t=>`<div class="card"><h3>${t[0]}</h3><div class="chips">${t[1].map(x=>`<span${x.startsWith('Learning')?' class="grow"':''}>${x}</span>`).join('')}</div></div>`).join('');
+
+}
+</script>
+</body>
+</html>
