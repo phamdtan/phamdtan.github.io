@@ -38,7 +38,21 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 @media(max-width:600px){nav{position:static}nav b{display:none}nav .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0;overflow:visible;padding:14px 16px}nav a{font-size:14px;padding:6px 0;color:var(--mute)}}
 .hero{padding-bottom:0}
 .tag{display:inline-block;background:var(--pale);color:var(--blue);font-weight:500;padding:5px 14px;border-radius:99px;font-size:15px;margin-bottom:14px}
-.top{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.motto{font:700 clamp(24px,2.6vw,32px)/1.15 "Roboto Condensed",sans-serif;color:var(--ink);letter-spacing:-.01em;margin-top:14px;max-width:32ch;text-wrap:balance}
+.ticket{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -24px rgba(22,36,58,.35);overflow:hidden;transform:rotate(1.2deg)}
+.tk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px;background:var(--pale);border-bottom:1px solid var(--line)}
+.tk-id{font:600 15px "Roboto Condensed";color:var(--blue)}
+.tk-status{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:#156c3a;background:#e3f5ea;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.tk-status i{width:9px;height:9px;border-radius:50%;background:#22a05a}
+.tk-body{padding:18px 20px 20px}
+.tk-title{font:700 22px/1.2 "Roboto Condensed";color:var(--deep);margin-bottom:14px}
+.tk-row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.tk-row span{color:var(--mute)}
+.tk-row b{font-weight:500;color:var(--ink)}
+.tk-row b.hi{color:#c2410c}
+@media(prefers-reduced-motion:no-preference){.ticket{animation:drop .7s ease-out both}}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(0)}to{opacity:1;transform:rotate(1.2deg)}}
 .top .lead{margin-top:16px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .stat{background:var(--pale);border-radius:14px;padding:16px}
@@ -47,7 +61,7 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:500}
 .btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
-.mapband{background:var(--pale);margin-top:clamp(28px,4vw,48px);border-radius:16px;padding-block:12px 26px}
+.mapband{background:var(--pale);margin-top:22px;border-radius:16px;padding:12px clamp(12px,3vw,32px) 26px}
 .route{list-style:none;margin:0;padding:22px 0 6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .stop{position:relative;text-align:center;padding:0 10px}
 .next{z-index:0}
@@ -97,6 +111,9 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 .job .when{font:600 16px "Roboto Condensed";color:var(--blue)}
 .job .where{color:var(--mute);font-size:15px;margin:4px 0 8px}
 .job p{max-width:70ch}
+.job ul{margin:10px 0 0;padding-left:18px;max-width:75ch}
+.job li{margin-bottom:5px;font-size:15px}
+.job li::marker{color:var(--blue)}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chips span{background:var(--pale);color:var(--deep);padding:5px 12px;border-radius:99px;font-size:14px}
@@ -126,23 +143,19 @@ footer p{color:var(--mute);font-size:15px}
     <div>
       <span class="tag">IT Operation | Service Desk</span>
       <h1>Tan Pham</h1>
-      <p class="lead">IT Support Specialist with 3+ years in service desk and IT operations across APAC and Europe, supporting up to 1,600 users. A confident communicator in English (C1) who works well with stakeholders: I work with people, not just computers.</p>
-      <div class="cta">
-        <a class="btn" href="https://www.linkedin.com/in/tanpham9999/">LinkedIn profile</a>
+      <p class="motto">I keep IT running for the people who keep the business running.</p>
+      <p class="lead">3+ years in service desk and IT operations. Up to 1,600 users. Offices across APAC and Europe. I’m a confident communicator who works with people, not just computers.</p>
+    </div>
+    <article class="ticket" aria-label="Service request SR-0001">
+      <div class="tk-head"><span class="tk-id">SR-0001</span><span class="tk-status"><i></i>Ready to start</span></div>
+      <div class="tk-body">
+        <p class="tk-title">Request: IT Operations Analyst</p>
+        <div class="tk-row"><span>Requester</span><b>PROSERVEIT</b></div>
+        <div class="tk-row"><span>Priority</span><b class="hi">High</b></div>
+        <div class="tk-row"><span>Assigned to</span><b>Tan Pham</b></div>
+        <div class="tk-row"><span>Resolution</span><b>Offering 3+ years of service desk and IT operations across APAC and Europe</b></div>
       </div>
-    </div>
-  </div>
-  <div class="mapband band">
-    <div class="wrap">
-      <ol class="route">
-        <li class="stop"><span class="node"></span><span class="yr">Degree</span><h3>Vaasa, Finland</h3><p>Bachelor of Engineering in IT</p></li>
-        <li class="stop"><span class="node"></span><span class="yr">2023 – 2024</span><h3>Home Credit</h3><p>IT Service Desk Specialist</p></li>
-        <li class="stop"><span class="node"></span><span class="yr">2025</span><h3>GoTymeX</h3><p>IT Operation Officer</p></li>
-        <li class="stop now"><span class="node"></span><span class="yr">2025 – now</span><h3>Zühlke</h3><p>IT Support Specialist</p><span class="trip">On-site in Hong Kong · Singapore</span></li>
-        <li class="stop next"><span class="node"></span><span class="yr">Next stop</span><h3>Your team</h3><p>IT Operations Analyst</p></li>
-      </ol>
-    </div>
-    </div>
+    </article>
   </div>
 </header>
 
@@ -157,6 +170,16 @@ footer p{color:var(--mute);font-size:15px}
 <section class="band" id="journey" style="padding-top:0">
   <div class="wrap">
     <h2>Journey</h2>
+    <p class="lead">The stories behind each role.</p>
+    <div class="mapband">
+      <ol class="route">
+        <li class="stop"><span class="node"></span><span class="yr">Degree</span><h3>Vaasa, Finland</h3><p>Bachelor of Engineering in IT</p></li>
+        <li class="stop"><span class="node"></span><span class="yr">2023 – 2024</span><h3>Home Credit</h3><p>IT Service Desk Specialist</p></li>
+        <li class="stop"><span class="node"></span><span class="yr">2025</span><h3>GoTymeX</h3><p>IT Operation Officer</p></li>
+        <li class="stop now"><span class="node"></span><span class="yr">2025 – now</span><h3>Zühlke</h3><p>IT Support Specialist</p><span class="trip">On-site in Hong Kong · Singapore</span></li>
+        <li class="stop next"><span class="node"></span><span class="yr">Next stop</span><h3>Your team</h3><p>IT Operations Analyst</p></li>
+      </ol>
+    </div>
     <div class="jobs" id="jobs"></div>
   </div>
 </section>
@@ -208,17 +231,17 @@ const fit=[
  {t:'Operations & reliability',jd:'Tier 1/2 support, incidents, SLAs',e:['99% SLA and 98% CSAT on a global service desk','IT hotline on Teams for urgent issues like laptop lockouts','Critical incidents under strict banking SLAs at Home Credit','Monitoring in Splunk and Grafana to find root causes']},
  {t:'Systems & identity',jd:'Entra ID, M365, endpoints',e:['Entra ID accounts, MFA and SSO access','Intune and Workspace ONE across Windows, macOS, iOS, Android','Microsoft 365: Exchange, Teams, OneDrive, SharePoint','Wi-Fi and VPN troubleshooting']},
  {t:'Security & compliance',jd:'Patch and endpoint compliance',e:['Owner of device compliance cases in Workspace ONE','FileVault and BitLocker key recovery','Hardening and compliance policies in Intune','Secure data wipe in the laptop buy-back process']},
- {t:'Process & documentation',jd:'Improvement, automation, docs',e:['Apply AI in daily work to save 0.5–1h a day','Validated all APAC assets as the first local IT','User guides and onboarding docs for new IT staff']}
+ {t:'Process & documentation',jd:'Improvement, automation, docs',e:['Apply AI in daily work to save 0.5–1h a day','Validated all APAC assets as one of the first two local IT staff','User guides and onboarding docs for new IT staff']}
 ];
 document.getElementById('fitcards').innerHTML=fit.map(c=>`<div class="card"><h3>${c.t}</h3><p class="jd">Role asks for: ${c.jd}</p><ul>${c.e.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const jobs=[
- {w:'Nov 2025 – now',r:'IT Support Specialist',c:'Zühlke Group · Ho Chi Minh City · Hybrid',p:'Tier 1 on an 8-person global service desk for ~1,600 users, and the first local IT for APAC. I travel regularly to Hong Kong and Singapore for on-site support.'},
- {w:'Feb – Nov 2025',r:'IT Operation Officer',c:'GoTymeX (formerly TymeX) · Ho Chi Minh City',p:'IT operations for ~750 users in Vietnam and ~50 across Singapore, Hong Kong and Indonesia: Intune and Entra ID, ~20 joiners and leavers a week, laptop purchasing, licences, and a 400-seat office with ~20 meeting rooms.'},
- {w:'Jun 2023 – Sep 2024',r:'IT Service Desk Specialist',c:'Home Credit Vietnam · Ho Chi Minh City',p:'First-line support for core banking systems under strict business SLAs, including critical incidents that cut business traffic by up to 50%.'},
- {w:'Graduated',r:'Bachelor of Engineering in IT',c:'Vaasa University of Applied Sciences (VAMK) · Finland',p:'Studied IT in Finland.'}
+ {w:'Nov 2025 – now',r:'IT Support Specialist',c:'Zühlke Group · Ho Chi Minh City · Hybrid',p:'Here, everything was already set up and standardised, so I learned how to work in a large company and follow its processes. IT has dedicated teams for identity, access, digital workplace, IT projects, business applications, procurement and more, each expert in its own area. Working with them showed me how professionally everything can be set up, and pushed my knowledge to the next level.',p2:'A colleague and I were the first IT people based in APAC. Before us, the region was managed remotely by colleagues in Europe. Once we joined, we travelled to each office to check and validate every asset. It taught me that getting the basics right at the start saves a lot of work later, otherwise you pay for it as technical debt. This is also my first job with regular travel, and working with colleagues in Singapore and Hong Kong showed me how much culture shapes the way people work.',b:[]},
+ {w:'Feb – Nov 2025',r:'IT Operation Officer',c:'GoTymeX (formerly TymeX) · Ho Chi Minh City',p:'This is the job where I learned broadly. I had the chance to try many different systems, including a global admin role on a test Entra ID tenant, where I got to know the Microsoft admin centres: Entra ID, Microsoft 365, Exchange, SharePoint and Teams. I also helped set up SSO for a few AI tools, right when everybody was going crazy about AI and you heard about it everywhere.',p2:'While I was there, the office expanded and I was part of the fit-out project, where I learned to prioritise tasks and keep everything on track. TymeX is a unicorn startup, so I also learned to adapt to a fast-paced environment. Most of all, I met a lot of great people, and I still talk to some of them today.',b:[]},
+ {w:'Jun 2023 – Sep 2024',r:'IT Service Desk Specialist',c:'Home Credit Vietnam · Ho Chi Minh City',p:'This is the job that really got me into IT. Working in shifts taught me how to be part of a team. After every incident, the postmortem meeting showed me a little more of how the systems and clusters talk to each other, and the more I learned, the more I realised how little I knew. I also had a great line manager who helped me every time I made a mistake, and her leadership still inspires me.',p2:'Supporting our field sales agents taught me how to help non-technical users. Unlike office staff, they worked entirely through a sales app on their phones: it was their only way to work and to reach anyone, so a problem with it stopped their day. And because Home Credit is a consumer finance company, learning the business flow behind each product taught me a lot about finance, money and, above all, why insurance matters.',b:[]},
+ {w:'Graduated',r:'Bachelor of Engineering in IT',c:'Vaasa University of Applied Sciences (VAMK) · Finland',p:'As a kid, I kept asking my mom about the tourists in my hometown: why did they look so different, why was their hair and skin not like ours? That curiosity about the world never left me, and studying abroad became my dream. Finland had me at hello, and it is the home of Linux. I grew up a lot during those long Finnish winters.',b:[]}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.w}</div><div><h3>${j.r}</h3><p class="where">${j.c}</p><p>${j.p}</p></div></div>`).join('');
+document.getElementById('jobs').innerHTML=jobs.slice().reverse().map(j=>`<div class="job"><div class="when">${j.w}</div><div><h3>${j.r}</h3><p class="where">${j.c}</p><p>${j.p}</p>${j.p2?`<p style="margin-top:10px">${j.p2}</p>`:''}${j.b.length?`<ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`).join('');
 
 const tools=[
  ['Endpoint & identity',['Workspace ONE','Intune','ABM','Entra ID','MFA & SSO','FileVault','BitLocker','Windows','macOS']],
